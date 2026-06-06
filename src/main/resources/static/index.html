@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Abrazo Peludo - Tienda de mascotas</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            body {
+                background-color: #D2E7EF !important;
+            }
+            .bg-light {
+                background-color: #D2E7EF !important;
+            }
+            section {
+                background-color: #D2E7EF !important;
+            }
+            .titulo-seccion {
+                display: inline-block;
+                border-bottom: 3px solid #64a19d;
+                padding-bottom: 8px;
+            }
+        </style>
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+            <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" id="navbarBrand" href="#page-top">Bienvenido/a</a>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#historia">Historia</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#signup">Contactos</a></li>
+                        <li class="nav-item" id="btnCerrarSesion" style="display:none;"><a class="nav-link" href="#" onclick="cerrarSesion()">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead" id="inicio">
+            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+                <div class="d-flex justify-content-center">
+                    <div class="text-center">
+                        <h1 class="mx-auto my-0 text-uppercase">Abrazo peludo</h1>
+                        <h2 class="text-white-50 mx-auto mt-2 mb-5">Bienvenido/a a Abrazo peludo. Baja para conocer nuestra historia y mascotas. Suscríbete para no perder actualizaciones y adoptar mascotas.</h2>
+                        <button class="btn btn-primary" onclick="mostrarLogin()">Suscribirme</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+      <div class="gradiente-divider"></div>
+        <div class="paw-divider">
+            <i class="fas fa-paw" style="color:#64a19d; font-size:1.5rem;"></i>
+        </div>
+        <section class="projects-section bg-light text-center py-5" id="servicios">
+            <div class="container px-4 px-lg-5">
+                    <!-- Mascotas-->
+            <h2 class="text-center mb-4"><span class="titulo-seccion">Nuestras Mascotas</span></h2>
+                    <div class="text-center mb-4">
+                        <input type="text" id="buscadorMascotas" class="form-control w-50 mx-auto" 
+                            placeholder="Buscar mascota por nombre o especie..." 
+                            autocomplete="off" oninput="buscarMascotas()"/>
+                    </div>
+                    <div id="contenedorMascotas"></div>
+                    <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <!-- Guardería -->
+                    <div class="col-md-5 mb-4">
+                        <div style="border: 3px solid #64a19d; border-radius:10px; padding:30px; background:#E8F3F7; height:100%;">
+                            <i class="fas fa-home fa-3x mb-3" style="color:#64a19d;"></i>
+                            <h3>Guardería</h3>
+                            <p class="text-muted">Cuidamos a tu mascota mientras no estás. Contamos con espacios amplios, personal capacitado y mucho amor.</p>
+                            <hr/>
+                            <p><strong>Medio día (4 horas):</strong> $25.000</p>
+                            <p><strong>Día completo (8 horas):</strong> $45.000</p>
+                            <button class="btn btn-primary mt-3" onclick="abrirCita('Guardería')">Agendar cita</button>
+                        </div>
+                    </div>
+                    <!-- Aseo -->
+                    <div class="col-md-5 mb-4">
+                        <div style="border: 3px solid #64a19d; border-radius:10px; padding:30px; background:#E8F3F7; height:100%;">
+                            <i class="fas fa-bath fa-3x mb-3" style="color:#64a19d;"></i>
+                            <h3>Aseo</h3>
+                            <p class="text-muted">Dejamos a tu mascota limpia, perfumada y hermosa. Usamos productos de alta calidad y seguros.</p>
+                            <hr/>
+                            <p><strong>Baño y secado:</strong> $30.000</p>
+                            <p><strong>Baño, secado y corte:</strong> $50.000</p>
+                            <button class="btn btn-primary mt-3" onclick="abrirCita('Aseo')">Agendar cita</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            <div class="paw-divider">
+            <i class="fas fa-paw" style="color:#64a19d; font-size:1.5rem;"></i>
+            </div>
+        <section class="projects-section bg-light text-center py-5" id="productos">
+         <div class="container px-4 px-lg-5">
+                <h2 class="text-center mb-2"><span class="titulo-seccion"><br><br>Apóyanos comprando nuestros productos</span></h2>
+                <p class="text-center text-muted mb-5">Todo lo recaudado va destinado al cuidado y bienestar de nuestras mascotas.</p>
+                <!-- Filtros por categoría -->
+                <div class="text-center mb-4">
+                    <button class="btn btn-primary mx-1" onclick="filtrarProductos('todos')">Todos</button>
+                    <button class="btn btn-primary mx-1" onclick="filtrarProductos('Comida')">Comida</button>
+                    <button class="btn btn-primary mx-1" onclick="filtrarProductos('Juguetes')">Juguetes</button>
+                    <button class="btn btn-primary mx-1" onclick="filtrarProductos('Accesorios')">Accesorios</button>
+                    <button class="btn btn-primary mx-1" onclick="filtrarProductos('Medicamentos')">Medicamentos</button>
+                </div>
+
+                <!-- Catálogo -->
+                <div id="contenedorProductos" class="row gx-4 gx-lg-5 justify-content-center">
+                </div>
+            </div>
+        </section>
+        <div class="paw-divider">
+            <i class="fas fa-paw" style="color:#64a19d; font-size:1.5rem;"></i>
+        </div>
+        <!-- Historia-->
+        <section class="projects-section bg-light" id="historia">
+            <div class="container px-4 px-lg-5">
+                <h1 class="text-center mb-5"><span class="titulo-seccion">Nuestra historia</span></h1>
+                <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
+                    <div class="col-xl-8 col-lg-7"><img class="img-fluid mb-3 mb-lg-0" src="assets/img/resepsion.jpeg" alt="..." /></div>
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="featured-text text-center text-lg-left">
+                            <p class="text-black-50 mb-0">Esta tienda nació el día en que nuestra fundadora, Fernanda Berdella, regresó a casa tras un día terrible y, sin decir una palabra, su gato se sentó sobre sus piernas. No hicieron falta palabras; ese contacto peludo y sincero le devolvió la paz. Al entender que el amor de una mascota es el refugio más puro que existe, decidió crear un espacio dedicado a devolverles un poquito de todo lo que ellos nos dan. Así nació Abrazo Peludo: una tienda pensada para consentir, cuidar y proteger a esos compañeros que, con solo mover la cola o ronronear, nos abrazan el alma todos los días.</p>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="text-center mb-5"><span class="titulo-seccion">Nuestra familia de abrazos peludos</span></h2>
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-4 mb-4 text-center">
+                        <div style="border: 3px solid #64a19d; border-radius:10px; padding:30px; background:#E8F3F7; height:100%;">
+                            <i class="fas fa-user-circle fa-5x mb-3" style="color:#64a19d;"></i>
+                            <h4>Fernanda Berdella</h4>
+                            <p style="color:#64a19d;"><strong>Fundadora, gerente y cuidadora.</strong></p>
+                            <p class="text-muted">La creadora de esta tienda, Fernanda es una mujer creativa y fuerte, lista para demostrar su amor y ayudar a todos, en especial a aquellos que más lo necesitan.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 text-center">
+                        <div style="border: 3px solid #64a19d; border-radius:10px; padding:30px; background:#E8F3F7; height:100%;">
+                            <i class="fas fa-user-circle fa-5x mb-3" style="color:#64a19d;"></i>
+                            <h4>Andrés Díaz</h4>
+                            <p style="color:#64a19d;"><strong>Veterinario y cuidador</strong></p>
+                            <p class="text-muted">Veterinario con más de 10 años de experiencia, Andrés es el corazón médico de Abrazo Peludo. Su paciencia y dedicación garantizan que cada mascota reciba el mejor cuidado posible.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 text-center">
+                        <div style="border: 3px solid #64a19d; border-radius:10px; padding:30px; background:#E8F3F7; height:100%;">
+                            <i class="fas fa-user-circle fa-5x mb-3" style="color:#64a19d;"></i>
+                            <h4>Daniela Reinstag</h4>
+                            <p style="color:#64a19d;"><strong>Cuidadora y cajera</strong></p>
+                            <p class="text-muted">Daniela es el primer rostro que ves al entrar a nuestra tienda y siempre te recibirá con una sonrisa. Además de ser quien atiende a nuestros clientes, es una cuidadora apacionada que trata a todos nuestros animales con mucho amor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="paw-divider">
+            <i class="fas fa-paw" style="color:#64a19d; font-size:1.5rem;"></i>
+        </div>
+        <div class="gradient-divider"></div>
+        <!-- Contactos-->
+        <section class="contact-section bg-black" id="signup">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 align-items-center">
+                <!-- Tarjetas de contacto -->
+                <div class="col-lg-8">
+                    <div class="row gx-4 gx-lg-5">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="card py-4 h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-map-marked-alt text-primary mb-2"></i>
+                                    <h4 class="text-uppercase m-0">Dirección</h4>
+                                    <hr class="my-4 mx-auto" />
+                                    <div class="small text-black-50">En la calle de en frente</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="card py-4 h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-envelope text-primary mb-2"></i>
+                                    <h4 class="text-uppercase m-0">Email</h4>
+                                    <hr class="my-4 mx-auto" />
+                                    <div class="small text-black-50">abrazospeludos@email.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="card py-4 h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-mobile-alt text-primary mb-2"></i>
+                                    <h4 class="text-uppercase m-0">Teléfono</h4>
+                                    <hr class="my-4 mx-auto" />
+                                    <div class="small text-black-50">+57 123 456 7890</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social d-flex justify-content-center mt-4">
+                        <a class="mx-2" href="#!"><i class="fab fa-twitter"></i></a>
+                        <a class="mx-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                        <a class="mx-2" href="#!"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- Calendario -->
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <div style="background:white; border-radius:20px; overflow:hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <div style="background:#64a19d; color:white; padding:20px; display:flex; justify-content:space-between; align-items:center;">
+                            <button onclick="calPrev()" style="background:rgba(255,255,255,0.2); border:none; color:white; width:35px; height:35px; border-radius:10px; cursor:pointer; font-size:1.2rem;">&lt;</button>
+                            <h2 id="calTitle" style="margin:0; font-size:1.1rem; text-transform:capitalize;"></h2>
+                            <button onclick="calNext()" style="background:rgba(255,255,255,0.2); border:none; color:white; width:35px; height:35px; border-radius:10px; cursor:pointer; font-size:1.2rem;">&gt;</button>
+                        </div>
+                        <div style="padding:15px;">
+                            <div style="display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-weight:bold; color:#6b7280; font-size:0.75rem; margin-bottom:10px;">
+                                <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+                            </div>
+                            <div id="calDays" style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+         <!-- Admin -->
+        <section class="bg-black py-4">
+            <div class="container px-4 px-lg-5 text-center">
+                <h4 class="text-white mb-4">Panel de Administración</h4>
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <button class="btn btn-primary" onclick="mostrarUsuarios()">Ver Usuarios</button>
+                    <button class="btn btn-primary" onclick="mostrarMascotas()">Ver Mascotas</button>
+                    <button class="btn btn-primary" onclick="mostrarAdopciones()">Ver Adopciones</button>
+                    <button class="btn btn-primary" onclick="mostrarCitas()">Ver Citas</button>
+                    <button class="btn btn-primary" onclick="mostrarCompras()">Ver Compras</button>
+                    <button class="btn btn-primary" onclick="mostrarProductos2()">Ver Productos</button>
+                </div>
+            </div>
+        </section>
+        <footer class="footer bg-black small text-center text-white-50"><div class="container px-4 px-lg-5">Copyright &copy; Your Website 2023</div></footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <!-- * *                               SB Forms JS                               * *-->
+        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <div id="tablaModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; align-items:flex-start; justify-content:center; overflow-y:auto;">
+            <div style="background:white; margin:50px auto; padding:30px; width:90%; max-width:900px; border-radius:10px;">
+                <button onclick="cerrarModal()" class="btn btn-danger mb-3">Cerrar</button>
+                <div id="tablaContenido" style="overflow-x:auto;"></div>
+            </div>
+        </div>
+        <div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+            <div style="background:white; padding:30px; width:400px; border-radius:10px; text-align:center;">
+                <button onclick="cerrarLogin()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="mb-4">Bienvenido/a</h3>
+                <button onclick="mostrarFormLogin()" class="btn btn-primary w-100 mb-3">Iniciar Sesión</button>
+                <button onclick="mostrarFormRegistro()" class="btn btn-secondary w-100">Registrarse</button>
+            </div>
+        </div>
+        <div id="formLoginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+            <div style="background:white; padding:30px; width:400px; border-radius:10px;">
+                <button onclick="cerrarFormLogin()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="text-center mb-4">Iniciar Sesión</h3>
+                <form onsubmit="iniciarSesion(event)">
+                    <div class="mb-3">
+                        <input type="text" id="loginUsuario" name="usuario" class="form-control" placeholder="Usuario" autocomplete="off" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" id="loginContrasena" name="contrasena" class="form-control" placeholder="Contraseña" autocomplete="off" required />
+                    </div>
+                    <div id="mensajeLogin" class="mt-2 text-center"></div>
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="formRegistroModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+            <div style="background:white; padding:30px; width:400px; border-radius:10px;">
+                <button onclick="cerrarFormRegistro()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="text-center mb-4">Registrarse</h3>
+                <div class="mb-3">
+                    <input type="text" id="regUsuario" class="form-control" placeholder="Usuario" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="email" id="regEmail" class="form-control" placeholder="Email" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="regContrasena" class="form-control" placeholder="Contraseña" autocomplete="off" required />
+                </div>
+                <button onclick="registrar()" class="btn btn-primary w-100">Registrarse</button>
+                <div id="mensajeRegistro" class="mt-3 text-center"></div>
+            </div>
+        </div>
+        <div id="adopcionModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; overflow-y:auto;">
+            <div style="background:white; padding:30px; width:500px; border-radius:10px; margin: 50px auto;">
+                <button onclick="cerrarAdopcion()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="text-center mb-4">Formulario de Adopción</h3>
+                <p class="text-center text-muted mb-4">Mascota: <strong id="nombreMascotaAdopcion"></strong></p>
+                <input type="hidden" id="adopcionMascotaId" />
+                <div class="mb-3">
+                    <input type="text" id="adopNombre" class="form-control" placeholder="Nombre completo" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="adopCedula" class="form-control" placeholder="Cédula" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="adopTelefono" class="form-control" placeholder="Teléfono" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="email" id="adopEmail" class="form-control" placeholder="Email" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="adopDireccion" class="form-control" placeholder="Dirección" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <select id="adopVivienda" class="form-control">
+                        <option value="">Tipo de vivienda</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Apartamento">Apartamento</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <select id="adopOtrasMascotas" class="form-control">
+                        <option value="">¿Tiene otras mascotas?</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <button onclick="enviarAdopcion()" class="btn btn-primary w-100">Enviar solicitud</button>
+                <div id="mensajeAdopcion" class="mt-3 text-center"></div>
+            </div>
+        </div>
+        <!-- Modal Cita -->
+        <div id="citaModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+            <div style="background:white; padding:30px; width:450px; border-radius:10px;">
+                <button onclick="cerrarCita()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="text-center mb-2">Agendar Cita</h3>
+                <p class="text-center text-muted mb-4">Servicio: <strong id="nombreServicioCita"></strong></p>
+                <input type="hidden" id="citaServicio" />
+                <div class="mb-3">
+                    <input type="text" id="citaNombre" class="form-control" placeholder="Nombre del dueño" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="citaTelefono" class="form-control" placeholder="Teléfono" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="citaMascota" class="form-control" placeholder="Nombre de la mascota" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="date" id="citaFecha" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <input type="time" id="citaHora" class="form-control" required />
+                </div>
+                <button onclick="enviarCita()" class="btn btn-primary w-100">Confirmar cita</button>
+                <div id="mensajeCita" class="mt-3 text-center"></div>
+            </div>
+        </div>
+        <!-- Modal Compra -->
+        <div id="compraModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:flex-start; justify-content:center; overflow-y:auto;">
+            <div style="background:white; padding:30px; width:450px; border-radius:10px; margin: 50px auto;">
+                <button onclick="cerrarCompra()" class="btn btn-danger mb-3">Cerrar</button>
+                <h3 class="text-center mb-2">Comprar Producto</h3>
+                <p class="text-center text-muted mb-4">Producto: <strong id="nombreProductoCompra"></strong></p>
+                <p class="text-center mb-4">Precio unitario: <strong id="precioProductoCompra"></strong></p>
+                <input type="hidden" id="compraProductoId" />
+                <input type="hidden" id="compraPrecioUnitario" />
+                <div class="mb-3">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" id="compraCantidad" class="form-control" min="1" value="1" onchange="actualizarTotal()" autocomplete="off" />
+                </div>
+                <p class="text-center mb-3">Total: <strong id="compraTotal"></strong></p>
+                <div class="mb-3">
+                    <input type="text" id="compraNombre" class="form-control" placeholder="Nombre completo" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="compraTelefono" class="form-control" placeholder="Teléfono" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="compraDireccion" class="form-control" placeholder="Dirección de envío" autocomplete="off" required />
+                </div>
+                <div class="mb-3">
+                    <select id="compraMetodoPago" class="form-control" onchange="mostrarPago()">
+                        <option value="">Método de pago</option>
+                        <option value="Nequi">Nequi</option>
+                        <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+                    </select>
+                </div>
+
+                <!-- Panel Nequi -->
+                <div id="panelNequi" style="display:none; border: 2px solid #8B5CF6; border-radius:10px; padding:20px; margin-bottom:15px; background:#F5F3FF;">
+                    <div class="text-center mb-3">
+                        <span style="background:#8B5CF6; color:white; padding:5px 15px; border-radius:20px; font-size:0.9rem;">💜 Pago por Nequi</span>
+                    </div>
+                    <p class="text-center mb-1">Transfiere al número:</p>
+                    <h4 class="text-center mb-3" style="color:#8B5CF6; letter-spacing:3px;">310 555 7890</h4>
+                    <p class="text-center text-muted mb-3" style="font-size:0.85rem;">Nombre: Abrazo Peludo</p>
+                    <hr/>
+                    <p class="text-center mb-2" style="font-size:0.9rem;">Ingresa tu número de Nequi:</p>
+                    <input type="text" id="numeroNequi" class="form-control text-center mb-2" placeholder="Ej: 300 123 4567" autocomplete="off" maxlength="10"/>
+                    <p class="text-center text-muted" style="font-size:0.8rem;">Monto a transferir: <strong id="montoNequi"></strong></p>
+                </div>
+
+                <button onclick="enviarCompra()" class="btn btn-primary w-100">Confirmar compra</button>
+                <div id="mensajeCompra" class="mt-3 text-center"></div>
+            </div>
+        </div>
+    </body>
+</html>
